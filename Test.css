@@ -1,0 +1,123 @@
+/*
+  Red theme – test CSS basierend auf purple-theme Struktur
+  Verwendet hue-rotate um Farben clientweit auf Rot zu drehen
+*/
+
+/* Hauptrahmen – roter Rand + Glow */
+#rcp-fe-viewport-root {
+    border-right: 2px solid #ff1a1a !important;
+    border-left: 2px solid #ff1a1a !important;
+    border-bottom: 2px solid #ff1a1a !important;
+    border-top: 2px solid #ff1a1a !important;
+    filter: drop-shadow(1px 1px 10px #ff1a1a) !important;
+}
+
+/* Navigationsleiste */
+#rcp-fe-viewport-root #rcp-fe-lol-navigation-app {
+    background: rgba(100, 0, 0, 0.2) !important;
+}
+
+/* Freundesliste */
+.lol-social-sidebar {
+    background: linear-gradient(#3d0000, rgba(80, 0, 0, 0.15) 18%) !important;
+}
+
+/* Aktiver Navigationspunkt – Glow */
+.section.active, :host-context(lol-uikit-navigation-bar[type=nav-bar-secondary]) .section.active {
+    text-shadow: 0px 1px 15px #ff4444 !important;
+    color: #ffffff !important;
+}
+
+.section.active .section-glow {
+    background: linear-gradient(to left, transparent, #ff4444, transparent) !important;
+}
+
+.section.active {
+    background-image: linear-gradient(0deg, rgba(255, 50, 50, 0.3) 0%, rgba(60, 0, 0, 0.19) 55%) !important;
+}
+
+/* Innerer Glow-Rand */
+#rcp-fe-viewport-root > .rcp-fe-viewport-full-screen {
+    box-shadow: inset 0px 0px 40px rgba(255, 0, 0, 0.23);
+}
+
+/* Play-Button */
+.play-button-container {
+    background: linear-gradient(-90deg, #7a0000, #4a0000) !important;
+    border-radius: 50px !important;
+    border: 2px solid #ff1a1a !important;
+    filter: drop-shadow(1px 1px 8px #ff1a1a) !important;
+    transition: 0.2s !important;
+}
+
+.play-button-container:hover {
+    filter: drop-shadow(1px 1px 15px #ff1a1a) !important;
+    transition: 0.2s !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar-thumb {
+    background-color: #cc0000 !important;
+}
+
+/* Online-Status Punkt */
+.availability-icon {
+    background-color: #cc0000 !important;
+    border-color: #ff4444 !important;
+    filter: drop-shadow(0px 0px 4px #ff0000);
+    border-radius: 10px;
+}
+
+.availability-icon.away {
+    background-color: #4a0000 !important;
+    border-color: #8b0000 !important;
+}
+
+/* Chat-Blase */
+.chat-bubble .my-bubble {
+    background-color: #cc2200 !important;
+}
+
+/* Ungelesene Nachrichten Badge */
+.social-count-badge {
+    background-color: #ff3300 !important;
+}
+
+.mission-button .count-badge {
+    background-color: #ff3300 !important;
+}
+
+/* hue-rotate auf alle goldenen UI-Elemente:
+   Gold (ca. 40°) → Rot (0°) = ca. -40° Rotation */
+.navigation-bar { filter: hue-rotate(-40deg); }
+.action-bar-button { filter: hue-rotate(-40deg); }
+.summoner-level-ring { filter: hue-rotate(-40deg); }
+.summoner-level { filter: hue-rotate(-40deg); }
+.main-navigation-menu-item { filter: hue-rotate(-40deg); }
+.lol-uikit-dialog-frame { filter: hue-rotate(-40deg) !important; }
+.loading-spinner { filter: hue-rotate(140deg) !important; }
+.hextech-loading-animation { filter: hue-rotate(140deg) !important; }
+.lol-uikit-flat-button-normal { filter: hue-rotate(-40deg) !important; }
+.lol-uikit-flat-button-inner { filter: hue-rotate(-40deg) !important; }
+.icon-ring { filter: hue-rotate(-40deg) !important; }
+.border { filter: hue-rotate(-40deg) !important; }
+hr { filter: hue-rotate(-40deg) !important; }
+lol-uikit-tooltip-root { filter: hue-rotate(-40deg) !important; }
+.flyout { filter: hue-rotate(-40deg) !important; }
+.dropdown-container { filter: hue-rotate(-40deg) !important; }
+lol-social-panel { filter: hue-rotate(-40deg) !important; }
+.player-notifications-button { filter: hue-rotate(-40deg) !important; }
+.ready-check-state-machine-timer { filter: hue-rotate(-40deg) !important; }
+.lol-uikit-close-button { filter: hue-rotate(-40deg) !important; }
+lol-regalia-banner-v2-element { filter: hue-rotate(-40deg) !important; }
+
+/* Ladebildschirm */
+.lol-loading-screen-status-text { filter: hue-rotate(-40deg) !important; }
+.lol-loading-screen-spinner { filter: hue-rotate(-40deg) !important; }
+.lol-loading-screen-progress-bar-frame { filter: hue-rotate(-40deg) !important; }
+.lol-loading-screen-progress-bar-progress { filter: hue-rotate(140deg) !important; }
+
+/* Chat */
+.chat-header { border-bottom: thin solid #8b0000 !important; }
+lol-social-chat-input .chat-input { filter: hue-rotate(-40deg) !important; }
+lol-social-chat-window .conversation.active::before { background-color: #cc2200 !important; }
