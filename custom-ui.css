@@ -1,0 +1,481 @@
+/* ═══════════════════════════════════════════════════════════
+   custom-ui.css – League Client UI Redesign via Pengu Loader
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Globale Variablen ─────────────────────────────────── */
+:root {
+  --cui-blue:       #0ac8b9;
+  --cui-blue-glow:  rgba(10, 200, 185, 0.6);
+  --cui-red:        #c8303a;
+  --cui-red-glow:   rgba(200, 48, 58, 0.7);
+  --cui-gold:       #c89b3c;
+  --cui-dark:       rgba(5, 10, 20, 0.85);
+  --cui-glass:      rgba(10, 25, 50, 0.55);
+  --cui-glass-border: rgba(10, 200, 185, 0.25);
+  --cui-blur:       blur(18px);
+  --cui-transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ════════════════════════════════════════════════════════
+   1. MATCH FOUND – Overlay
+   ════════════════════════════════════════════════════════ */
+
+#cui-matchfound-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cui-fadein 0.4s ease forwards;
+}
+
+.cui-matchfound-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center,
+    rgba(5, 20, 40, 0.92) 0%,
+    rgba(0, 5, 15, 0.97) 100%
+  );
+  backdrop-filter: blur(6px);
+}
+
+.cui-matchfound-container {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* SVG-Ring */
+.cui-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* Start oben */
+}
+
+.cui-ring-track {
+  fill: none;
+  stroke: rgba(10, 200, 185, 0.15);
+  stroke-width: 6;
+}
+
+.cui-ring-fill {
+  fill: none;
+  stroke: var(--cui-blue);
+  stroke-width: 6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 8px var(--cui-blue-glow));
+  /* stroke-dasharray und offset werden per JS gesetzt */
+}
+
+/* Glas-Kreis in der Mitte */
+.cui-matchfound-glass {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: var(--cui-glass);
+  border: 1px solid var(--cui-glass-border);
+  backdrop-filter: var(--cui-blur);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow:
+    0 0 40px rgba(10, 200, 185, 0.2),
+    inset 0 0 30px rgba(10, 200, 185, 0.05);
+  cursor: pointer;
+  transition: transform var(--cui-transition), box-shadow var(--cui-transition);
+}
+
+.cui-matchfound-glass:hover {
+  transform: scale(1.04);
+  box-shadow:
+    0 0 60px rgba(10, 200, 185, 0.4),
+    inset 0 0 40px rgba(10, 200, 185, 0.1);
+}
+
+.cui-matchfound-icon {
+  font-size: 2.2rem;
+  animation: cui-pulse 1.5s ease-in-out infinite;
+}
+
+.cui-matchfound-title {
+  font-family: 'Beaufort for LOL', 'Palatino', serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--cui-blue);
+  text-shadow: 0 0 12px var(--cui-blue-glow);
+}
+
+.cui-matchfound-subtitle {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  color: rgba(200, 220, 255, 0.5);
+  text-transform: uppercase;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   2. ZOOM-ÜBERGANG
+   ════════════════════════════════════════════════════════ */
+
+#cui-zoom-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: radial-gradient(ellipse at center,
+    rgba(10, 200, 185, 0.15) 0%,
+    rgba(0, 5, 15, 1) 70%
+  );
+  animation: cui-zoom-out 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes cui-zoom-out {
+  0%   { opacity: 1; transform: scale(1); }
+  60%  { opacity: 1; transform: scale(2.5); }
+  100% { opacity: 0; transform: scale(3.5); }
+}
+
+
+/* ════════════════════════════════════════════════════════
+   3. BAN-PHASEN-ANIMATION
+   ════════════════════════════════════════════════════════ */
+
+#cui-ban-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  animation: cui-fadein 0.3s ease forwards;
+}
+
+.cui-ban-bg {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center,
+    rgba(120, 0, 10, 0.35) 0%,
+    transparent 70%
+  );
+  animation: cui-ban-pulse-bg 1.2s ease-in-out;
+}
+
+.cui-ban-ring-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cui-ban-zoom-in 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.cui-ban-ring-svg {
+  position: absolute;
+  inset: 0;
+  animation: cui-spin-slow 4s linear infinite;
+}
+
+.cui-ban-ring-outer {
+  fill: none;
+  stroke: var(--cui-red);
+  stroke-width: 3;
+  stroke-dasharray: 20 10;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 6px var(--cui-red-glow));
+}
+
+.cui-ban-ring-inner {
+  fill: none;
+  stroke: rgba(200, 48, 58, 0.4);
+  stroke-width: 1.5;
+  stroke-dasharray: 8 16;
+}
+
+.cui-ban-label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: rgba(30, 0, 5, 0.7);
+  border: 1px solid rgba(200, 48, 58, 0.4);
+  border-radius: 50%;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 0 40px rgba(200, 48, 58, 0.3),
+    inset 0 0 20px rgba(200, 48, 58, 0.1);
+}
+
+.cui-ban-icon {
+  font-size: 2.5rem;
+  animation: cui-ban-shake 0.5s ease 0.3s;
+}
+
+.cui-ban-text {
+  font-family: 'Beaufort for LOL', 'Palatino', serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--cui-red);
+  text-shadow: 0 0 10px var(--cui-red-glow);
+}
+
+.cui-ban-shrink {
+  animation: cui-shrink-to-corner 0.5s ease forwards !important;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   4. LOCK-IN – Fullscreen Champion Portrait
+   ════════════════════════════════════════════════════════ */
+
+#cui-lockin-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  overflow: hidden;
+  animation: cui-fadein 0.3s ease forwards;
+}
+
+.cui-lockin-bg {
+  position: absolute;
+  inset: -5%;          /* leicht größer für Parallax-Zoom */
+  background-size: cover;
+  background-position: center top;
+  filter: blur(4px) brightness(0.4);
+  transform: scale(1.1);
+  animation: cui-bg-zoom 3.5s ease forwards;
+}
+
+.cui-lockin-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center,
+    transparent 30%,
+    rgba(0, 5, 15, 0.8) 100%
+  );
+}
+
+.cui-lockin-portrait {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cui-portrait-rise 0.7s cubic-bezier(0.34, 1.3, 0.64, 1) forwards;
+}
+
+.cui-lockin-portrait img {
+  height: 90vh;
+  width: auto;
+  object-fit: cover;
+  object-position: top;
+  filter: drop-shadow(0 0 60px rgba(10, 200, 185, 0.4));
+  mask-image: linear-gradient(to bottom,
+    black 50%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(to bottom,
+    black 50%,
+    transparent 100%
+  );
+}
+
+.cui-lockin-glow {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 30%;
+  background: radial-gradient(ellipse at bottom,
+    rgba(10, 200, 185, 0.35) 0%,
+    transparent 70%
+  );
+  animation: cui-glow-pulse 1.5s ease-in-out infinite alternate;
+}
+
+/* Partikel */
+.cui-lockin-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cui-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--cui-blue);
+  opacity: 0;
+  animation: cui-particle-float 2s ease-in-out infinite;
+  box-shadow: 0 0 6px var(--cui-blue-glow);
+}
+
+.cui-lockin-exit {
+  animation: cui-fadeout 0.8s ease forwards !important;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   5. CHAMPIONAUSWAHL – Grid Enhancement
+   ════════════════════════════════════════════════════════ */
+
+/* Champion-Portraits größer + quadratisch */
+.cui-enhanced [class*="champion-icon"],
+.cui-enhanced [class*="champ-icon"],
+.cui-enhanced img[class*="champion"] {
+  border-radius: 4px !important;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease !important;
+  aspect-ratio: 1 / 1 !important;
+}
+
+.cui-enhanced [class*="champion-icon"]:hover,
+.cui-enhanced [class*="champ-icon"]:hover {
+  transform: scale(1.08) !important;
+  filter: brightness(1.2) !important;
+  box-shadow: 0 0 15px rgba(10, 200, 185, 0.5) !important;
+  z-index: 10 !important;
+  position: relative !important;
+}
+
+/* Teams links/rechts statt übereinander */
+[class*="champion-select"] [class*="team-one"],
+[class*="champion-select"] [class*="ally-list"] {
+  order: -1 !important;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   6. NAVBAR – schlanker + minimalistischer
+   ════════════════════════════════════════════════════════ */
+
+.cui-nav-slim {
+  padding-top: 4px !important;
+  padding-bottom: 4px !important;
+  font-size: 0.82em !important;
+}
+
+/* Navbar Hintergrund transparenter */
+[class*="main-navigation-bar"],
+[class*="lol-navigation"] {
+  background: rgba(3, 8, 18, 0.75) !important;
+  backdrop-filter: blur(12px) !important;
+  border-bottom: 1px solid rgba(10, 200, 185, 0.1) !important;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   7. FREUNDESLISTE – modern + transparent
+   ════════════════════════════════════════════════════════ */
+
+.cui-friends-modern {
+  background: rgba(5, 12, 28, 0.7) !important;
+  backdrop-filter: blur(16px) !important;
+  border-left: 1px solid rgba(10, 200, 185, 0.12) !important;
+}
+
+.cui-friends-modern [class*="friend-item"],
+.cui-friends-modern [class*="social-row"] {
+  background: transparent !important;
+  border-radius: 6px !important;
+  transition: background var(--cui-transition) !important;
+}
+
+.cui-friends-modern [class*="friend-item"]:hover,
+.cui-friends-modern [class*="social-row"]:hover {
+  background: rgba(10, 200, 185, 0.08) !important;
+}
+
+
+/* ════════════════════════════════════════════════════════
+   8. ANIMATIONEN (Keyframes)
+   ════════════════════════════════════════════════════════ */
+
+@keyframes cui-fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes cui-fadeout {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.cui-fadeout {
+  animation: cui-fadeout 0.4s ease forwards !important;
+}
+
+@keyframes cui-pulse {
+  0%, 100% { transform: scale(1);    opacity: 1; }
+  50%       { transform: scale(1.15); opacity: 0.8; }
+}
+
+@keyframes cui-spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes cui-ban-zoom-in {
+  from { transform: scale(0.2); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes cui-ban-pulse-bg {
+  0%   { opacity: 0; }
+  30%  { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes cui-ban-shake {
+  0%, 100% { transform: rotate(0deg); }
+  25%       { transform: rotate(-15deg); }
+  75%       { transform: rotate(15deg); }
+}
+
+@keyframes cui-shrink-to-corner {
+  to {
+    transform: scale(0.15) translate(300%, -300%);
+    opacity: 0;
+  }
+}
+
+@keyframes cui-portrait-rise {
+  from { transform: translateY(60px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes cui-bg-zoom {
+  from { transform: scale(1.1); }
+  to   { transform: scale(1.18); }
+}
+
+@keyframes cui-glow-pulse {
+  from { opacity: 0.6; }
+  to   { opacity: 1; }
+}
+
+@keyframes cui-particle-float {
+  0%   { transform: translateY(0)   scale(1);    opacity: 0; }
+  20%  { opacity: 0.8; }
+  80%  { opacity: 0.4; }
+  100% { transform: translateY(-80px) scale(0.3); opacity: 0; }
+}
